@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Pangkat Modulo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 16px;
+      font-size: 1.4rem;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 1rem;
+    }
+    input:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+    .result {
+      margin-top: 18px;
+      padding: 14px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      font-weight: 700;
+      text-align: center;
+      font-size: 1rem;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Pangkat Modulo</h2>
+
+    <label>Bilangan (a)</label>
+    <input type="number" id="base" placeholder="Contoh: 89" />
+
+    <label>Pangkat (b)</label>
+    <input type="number" id="exp" placeholder="Contoh: 5" />
+
+    <label>Modulo (m)</label>
+    <input type="number" id="mod" placeholder="Contoh: 377" />
+
+    <div class="result" id="output">Masukkan semua nilai</div>
+  </div>
+
+  <script>
+    function modPow(base, exp, mod) {
+      let result = 1;
+      base = base % mod;
+
+      while (exp > 0) {
+        if (exp % 2 === 1) {
+          result = (result * base) % mod;
+        }
+        exp = Math.floor(exp / 2);
+        base = (base * base) % mod;
+      }
+      return result;
+    }
+
+    function hitungOtomatis() {
+      const a = parseInt(document.getElementById('base').value);
+      const b = parseInt(document.getElementById('exp').value);
+      const m = parseInt(document.getElementById('mod').value);
+      const output = document.getElementById('output');
+
+      if (isNaN(a) || isNaN(b) || isNaN(m)) {
+        output.innerText = 'Masukkan semua nilai';
+        return;
+      }
+
+      if (m === 0) {
+        output.innerText = 'Modulo tidak boleh 0';
+        return;
+      }
+
+      const hasil = modPow(a, b, m);
+      output.innerText = `${a}^${b} mod ${m} = ${hasil}`;
+    }
+
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('input', hitungOtomatis);
+    });
+  </script>
+</body>
+</html>
